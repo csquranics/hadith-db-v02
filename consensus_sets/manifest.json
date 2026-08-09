@@ -1,0 +1,16 @@
+{
+  "kind": "consensus-partition",
+  "tier": "tier1",
+  "partition_rule": "each hadith assigned to its LARGEST passim cluster; clusters with >=2 surviving corpus members are consensus sets, all others are singletons",
+  "n_hadiths": 831897,
+  "n_sets": 583682,
+  "n_consensus": 111591,
+  "n_singletons": 472091,
+  "hadiths_in_consensus": 359806,
+  "hadiths_in_singletons": 472091,
+  "set_shards": 512,
+  "set_shard_fn": "int(consensus_id) % set_shards -> sets/s{shard}.json",
+  "membership_shards": 4096,
+  "membership_shard_fn": "int(hadith_id) % membership_shards -> membership/m{shard}.json",
+  "note": "Complete partition of the de-duplicated corpus. Members are hadith IDs; resolve text/sanad/translation in hadiths/<int(id)%4096>. sets/ holds only consensus sets (>=2 members); singletons are addressable as set_id \"s\"+hadith_id and are the membership entries whose set_id starts with \"s\"."
+}
